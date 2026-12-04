@@ -3,7 +3,25 @@ title: Calculating sample sizes for estimating the growth advantage, prevalence,
 subtitle: Periodic sampling for growth and dynamics
 output: rmarkdown::html_vignette
 vignette: >
+  %\VignetteIndexEntry{Calculating sample sizes for estimating the growth advantage, prevalence, and other characteristics of a variant of interest}
+  %\VignetteEngine{knitr::rmarkdown}
+  \usepackage[utf8]{inputenc}
 ---
+
+```{r setup, message=FALSE}
+library(phylosamp)
+```
+
+<style>
+.callout-warning {
+  padding: 15px;
+  margin-bottom: 20px;
+  border-left: 5px solid #f0ad4e;
+  background-color: #fcf8e3;
+  color: #8a6d3b;
+  border-radius: 4px;
+}
+</style>
 
 `phylosamp` now supports functionality for calculating sample sizes for
 a range of common sampling objectives under periodic surveillance using
@@ -16,19 +34,33 @@ variant's **prevalence**.
 Additionally, there is a general interface to allow users to specify their own objectives
 they would like to infer with variant tracking beyond these three.
 
-TODOCore assumptions of the calculator, such as assuming the true prevalence follows a logistic growth curve. 
-
 ![Common inference objectives when tracking a variant of interest over
 time](figures/growth-dyn-figure-1.png)
 
 <br>
 
+All calculations assume the variant's true proportion follows a logistic growth curve.
+We assume observations are to be distributed at regular intervals $0, \dots, t$ up to some time $t$, and that sequences are collected independently from each other across time and space. 
+
 These functions are named following the `vartrack_samplesize_*` convention.
 Similar to the other variant tracking functions, users can pass the following settings:
 
-TABLE TODO
+| Argument | Interpretation | Default |
+|:---------|:---------------|:--------|
+| `r_v1` | Logistic growth rate (growth advantage) of the variant, per time step | required |
+| `p0_v1` | True variant prevalence when sampling begins (time 0) | required |
+| `t` | Time step by which the quantity of interest should be estimated. Samples are collected at time steps $0, \dots, t$ | `NA` (give either `t` or `p_v1`) |
+| `p_v1` | Observation threshold: the true variant prevalence by which the quantity should be estimated. Sampling occurs up to the last complete time step before this prevalence is reached, regardless of `c_ratio` | `NA` (give either `t` or `p_v1`) |
+| `prob` | Desired confidence in the estimate | `0.95` |
+| `precision` | Desired precision, relative to the true value being estimated (e.g., `0.15` for an estimate within 15% of the true value). For the dominance time, precision is instead defined in terms of prevalence around 50% (see `?vartrack_samplesize_dominance`) | `0.15` |
+| `omega` | Probability of sequencing (or other characterization) success | `1` |
+| `c_ratio` | Coefficient of detection ratio between the variant of interest and other variants (see `vartrack_cod_ratio()`) | `1` (no bias) |
+| `tau` | Turnaround time: the number of time steps between sample collection and when results are available | `0` |
 
-#### Growth advantage
+The time step can be any unit (e.g., days or weeks), as long as `r_v1`, `t`, and `tau` all use the same one.
+The power calculators replace `prob` and `precision` with `power` (default `0.8`) and `alpha` (default `0.05`), and the `vartrack_tmin_*` functions take a per-timestep sample size `n` in place of `t` and `p_v1`.
+
+##### Growth advantage
 
 Consider a pathogen variant of interest with a growth advantage similar to the Omicron SARS-CoV-2 variant, which we conservatively specify as 0.84 per week. Suppose we are interested
 in estimating the growth advantage within 8 weeks after the variant is introduced, and that there are around 10,000 confirmed cases available to sample from per week. 
@@ -77,7 +109,7 @@ varfreq_time_logistic(p_v1=0.3, p0_v1=1/10000, r_v1=0.84)
 Note that all sample size calculations round down the observation time when `p_v1` is specified, resulting in a conservative sample size where only "complete" time periods are used. 
 Thus the previous sample size assumed 9 weeks of observation. 
 
-#### Prevalence under periodic sampling
+##### Prevalence under periodic sampling
 
 We now turn to estimating a variant's prevalence (frequency) under a periodic surveillance framework. Unlike with cross-sectional sampling, this allows us to account for the accrual of information over time. For example, if we want to be able to estimate the prevalence of a variant within 8 weeks of introduction, we can use all the sequences gathered in weeks 1 through 7 to begin capturing how the variant is growing over time, thus giving us a more accurate estimate of its prevalence at the 8 weeks target.
 
@@ -85,27 +117,72 @@ Again using our example settings for an Omicron-like variant in a nationally-siz
 ```{r}
 vartrack_samplesize_prev_cont(0.84, 1/10000, 8, omega=0.8, c_ratio=c1_c2)
 ```
-
-For comparison, when assuming a cross-sectional surveillance setting (as might be necessary if sequences are not labelled by time, for example), the required sample size is much higher
+For reference, after 8 weeks of sampling the true prevalence is
 ```{r}
-true_prev <- varfreq_freq_logistic(t=8, p0_v1=1/10000, r_v1=0.84)
-vartrack_samplesize_prev_xsect(true_prev, prob=0.95, precision=0.15, omega=0.8)
+(true_prev <- varfreq_freq_logistic(t=8, p0_v1=1/10000, r_v1=0.84))
 ```
-Of course, with periodic surveillance sequences need to be gathered repeatedly by definition, while cross-sectional surveillance requires just a single time point.
-However, in an ongoing surveillance setting sequences would ideally be collected at regular intervals 
+In other words, we have found around 1,300 weekly sequences are required to track prevalence by the time the true variant proportion has reached around 7.5\% with these settings. 
+As with the growth advantage, we could also specify an observation tolerance `p_v1` rather than a fixed observation window to give an exact prevalence we would like to track the variant by.
 
+For comparison, when assuming a cross-sectional surveillance setting (as might be necessary if sequences are not labelled by time, for example), the required sample size is much higher:
 ```{r}
-true_prev_pooled <- mean(varfreq_freq_logistic(t=1:8, p0_v1=1/10000, r_v1=0.84))
-```
-```{r}
-vartrack_samplesize_prev_xsect(true_prev_pooled, prob=0.95, precision=0.15, omega=0.8)
+vartrack_samplesize_prev_xsect(true_prev, prob=0.95, precision=0.15, omega=0.8, c_ratio=c1_c2, c_ratio_adjust=TRUE)
 ```
 
+::: {.callout-warning}
+**Note:** Here we use a new argument to the cross-sectional calculator, `c_ratio_adjust=TRUE`, to account for differing interpretations on which prevalence to estimate. Previously, cross-sectional sample sizes with `c_ratio` $\neq 1$ assumed the prevalence to estimate was the biased rather than true prevalence. Setting `c_ratio_adjust` to true adjusts the sample size assuming the interest is in estimating the true prevalence after accounting for biases. This is also the assumption of `vartrack_samplesize_prev_cont`.
+:::
 
+<!-- Of course, with periodic surveillance sequences need to be gathered repeatedly by definition, while cross-sectional surveillance requires just a single time point. -->
+<!-- However, in an ongoing surveillance setting sequences would ideally be collected at regular intervals  -->
 
+<!-- ```{r} -->
+<!-- true_prev_pooled <- mean(varfreq_freq_logistic(t=1:8, p0_v1=1/10000, r_v1=0.84)) -->
+<!-- ``` -->
+<!-- ```{r} -->
+<!-- vartrack_samplesize_prev_xsect(true_prev_pooled, prob=0.95, precision=0.15, omega=0.8) -->
+<!-- ``` -->
 
-<!-- Moreover, with periodic sampling, we have a nice property that sample sizes are strictly decreasing as the observation period increases. -->
-<!-- This means that if $n$ sequences per week are sufficient to estimate a variant's prevalence at some time $t$, then $n$ weekly sequences are also sufficient  -->
+##### Sample sizes for the dominance time and other metrics
 
-As with the growth advantage, we can specify a observation tolerance `p_v1` rather than a fixed observation window.
-In this case, we're ba
+Sample sizes for predicting the time until a variant will reach 50\% prevalence can be made analogously to growth advantage and prevalence.
+However, note that we define relative accuracy for this metric differently (see the function's documentation for details).
+Continuing with our example settings, we call
+```{r}
+vartrack_samplesize_dominance(0.84, 1/10000, 8, omega=0.8, c_ratio=c1_c2)
+```
+finding around 700 weekly sequences are required.
+For reference, note that the true dominance time with these settings can be calculated as
+```{r}
+varfreq_time_logistic(0.5, 1/10000, 0.84)
+```
+So with around 700 sequences and 8 weeks of sampling, we can accurately predict the dominance time around 3 weeks before it occurs. 
+
+More generally, we can calculate sample sizes for an arbitary transformation of the growth advantage $g(r)$ through a generic interface `vartrack_samplesize_generic`.
+This function additionally requires users to specify the derivative of the transformation in terms of $r$.
+
+For example, suppose we are interested in the **relative reproduction number** (or transmission advantage) of the variant, defined as the ratio of effective reproduction numbers for the variant of interest and other variants, $\rho = R_t^{(1)} / R_t^{(2)}$.
+
+Using the conversion formula of Wallinga & Lipsitch (2007), assuming a fixed generation interval of $T_g$ the relative reproduction number follows the formula $\rho = \exp(r T_g)$. 
+The derivative is then $d\rho / dr = T_g\exp(r T_g)$.
+Assuming a generation interval of 5 days across all variants (a typical estimate for SARS-CoV-2), we can implement sample size calculations for the relative reproduction number by first defining these functions.
+```{r}
+T_g <- 5/7
+rho <- function(t, p0_v1, r_v1) exp(r_v1*T_g)
+d_rho_d_r <- function(t, p0_v1, r_v1) T_g*exp(r_v1*T_g)
+```
+Note these functions always require the three arguments `t, p0_v1, r_v1`, even if not all of them are necessary for a particular calculation.
+Similarly, arguments beyond these three (like `T_g` here) need to be made available in the environment.
+
+For reference, the true value of $\rho$ we wish to estimate with these settings is
+```{r}
+rho(8, 1/10000, 0.84)
+```
+So the variant of interest produces 82\% more secondary infections in a typical case than the other variants in circulation.
+
+Supplying these functions to the generic interface gives us our sample size. As with other examples we use the default settings of 15\% relative accuracy and 95\% confidence.
+```{r}
+vartrack_samplesize_generic(0.84, 1/10000, rho, d_rho_d_r, t=8, omega=0.8, c_ratio=c1_c2)
+
+```
+Interestingly, estimating the relative reproduction number requires nearly a third of the sequences compared to estimating the growth advantage itself (which required around 33 sequences per week with these settings above).

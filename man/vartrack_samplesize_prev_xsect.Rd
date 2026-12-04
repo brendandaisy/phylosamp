@@ -4,7 +4,14 @@
 \alias{vartrack_samplesize_prev_xsect}
 \title{Calculate sample size needed for variant prevalence estimation under cross-sectional sampling}
 \usage{
-vartrack_samplesize_prev_xsect(p_v1, prob, precision, omega, c_ratio = 1)
+vartrack_samplesize_prev_xsect(
+  p_v1,
+  prob,
+  precision,
+  omega,
+  c_ratio = 1,
+  c_ratio_adjust = FALSE
+)
 }
 \arguments{
 \item{p_v1}{variant prevalence (proportion)}
@@ -16,6 +23,8 @@ vartrack_samplesize_prev_xsect(p_v1, prob, precision, omega, c_ratio = 1)
 \item{omega}{probability of sequencing (or other characterization) success}
 
 \item{c_ratio}{coefficient of detection ratio, calculated as the ratio of the coefficients of variant 1 to variant 2. Default = 1 (no bias)}
+
+\item{c_ratio_adjust}{if TRUE, precision is relative to the true variant prevalence, assuming the observed prevalence will be corrected for detection bias using the known \code{c_ratio}. If FALSE, precision is relative to the observed (biased) variant prevalence. Has no effect when \code{c_ratio = 1}. Default = FALSE}
 }
 \value{
 scalar of sample size
@@ -24,9 +33,16 @@ scalar of sample size
 This function calculates the sample size needed for estimating variant prevalence
 given a desired confidence and desired precision in the variant prevalence estimate
 and assuming a single, cross-sectional sample of detected infections.
+By default, precision is relative to the observed variant prevalence, which differs from the
+true prevalence when \code{c_ratio} is not 1. Setting \code{c_ratio_adjust = TRUE} instead gives the sample
+size needed for the bias-corrected estimate of the true prevalence to reach the desired precision.
 }
 \examples{
 vartrack_samplesize_prev_xsect(p_v1 = 0.1, prob = 0.95, precision = 0.25, omega = 0.8, c_ratio = 1)
+
+# precision relative to the true prevalence, given detection bias
+vartrack_samplesize_prev_xsect(p_v1 = 0.1, prob = 0.95, precision = 0.25, omega = 0.8,
+c_ratio = 2, c_ratio_adjust = TRUE)
 
 }
 \seealso{
@@ -49,6 +65,7 @@ Other variant tracking functions:
 \code{\link[=vartrack_samplesize_detect_cont]{vartrack_samplesize_detect_cont()}},
 \code{\link[=vartrack_samplesize_detect_xsect]{vartrack_samplesize_detect_xsect()}},
 \code{\link[=vartrack_samplesize_dominance]{vartrack_samplesize_dominance()}},
+\code{\link[=vartrack_samplesize_generic]{vartrack_samplesize_generic()}},
 \code{\link[=vartrack_samplesize_growth]{vartrack_samplesize_growth()}},
 \code{\link[=vartrack_samplesize_growth_power]{vartrack_samplesize_growth_power()}},
 \code{\link[=vartrack_samplesize_prev]{vartrack_samplesize_prev()}},

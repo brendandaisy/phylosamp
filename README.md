@@ -1,4 +1,6 @@
-> **Work in progress:** this fork is adding periodic-sampling calculators for variant growth advantage, prevalence, and dominance time. These additions are not yet released on CRAN.
+> **Work in progress:** this fork is adding periodic-sampling calculators for variant
+> growth advantage, prevalence, and dominance time. These additions are not yet
+> released on CRAN.
 
 <a href="https://zenodo.org/badge/latestdoi/266897409"><img src="https://zenodo.org/badge/266897409.svg" alt="DOI"/></a>
 

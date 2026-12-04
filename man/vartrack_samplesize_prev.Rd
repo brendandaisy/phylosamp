@@ -14,7 +14,8 @@ vartrack_samplesize_prev(
   t = NA,
   p0_v1 = NA,
   r_v1 = NA,
-  tau = 0
+  tau = 0,
+  c_ratio_adjust = FALSE
 )
 }
 \arguments{
@@ -37,6 +38,8 @@ vartrack_samplesize_prev(
 \item{r_v1}{logistic growth rate (periodic sampling only)}
 
 \item{tau}{turnaround time, i.e., the number of time steps between sample collection and when results are available (periodic sampling only). Default = 0}
+
+\item{c_ratio_adjust}{if TRUE, precision is relative to the true variant prevalence, assuming the observed prevalence will be corrected for detection bias using the known \code{c_ratio} (cross-sectional sampling only; periodic sampling always targets the true prevalence). Default = FALSE}
 }
 \value{
 scalar of sample size (per timestep for periodic sampling)
@@ -76,6 +79,7 @@ Other variant tracking functions:
 \code{\link[=vartrack_samplesize_detect_cont]{vartrack_samplesize_detect_cont()}},
 \code{\link[=vartrack_samplesize_detect_xsect]{vartrack_samplesize_detect_xsect()}},
 \code{\link[=vartrack_samplesize_dominance]{vartrack_samplesize_dominance()}},
+\code{\link[=vartrack_samplesize_generic]{vartrack_samplesize_generic()}},
 \code{\link[=vartrack_samplesize_growth]{vartrack_samplesize_growth()}},
 \code{\link[=vartrack_samplesize_growth_power]{vartrack_samplesize_growth_power()}},
 \code{\link[=vartrack_samplesize_prev_cont]{vartrack_samplesize_prev_cont()}},

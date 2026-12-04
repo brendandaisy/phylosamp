@@ -73,6 +73,7 @@ Other variant tracking functions:
 \code{\link[=vartrack_samplesize_detect_cont]{vartrack_samplesize_detect_cont()}},
 \code{\link[=vartrack_samplesize_detect_xsect]{vartrack_samplesize_detect_xsect()}},
 \code{\link[=vartrack_samplesize_dominance]{vartrack_samplesize_dominance()}},
+\code{\link[=vartrack_samplesize_generic]{vartrack_samplesize_generic()}},
 \code{\link[=vartrack_samplesize_growth]{vartrack_samplesize_growth()}},
 \code{\link[=vartrack_samplesize_prev]{vartrack_samplesize_prev()}},
 \code{\link[=vartrack_samplesize_prev_cont]{vartrack_samplesize_prev_cont()}},

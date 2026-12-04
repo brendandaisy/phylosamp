@@ -4,7 +4,15 @@
 \alias{vartrack_prob_prev}
 \title{Calculate confidence in a variant estimate given a sample size}
 \usage{
-vartrack_prob_prev(p_v1, n, omega, precision, c_ratio = 1, sampling_freq)
+vartrack_prob_prev(
+  p_v1,
+  n,
+  omega,
+  precision,
+  c_ratio = 1,
+  sampling_freq,
+  c_ratio_adjust = FALSE
+)
 }
 \arguments{
 \item{p_v1}{variant prevalence (proportion)}
@@ -18,6 +26,8 @@ vartrack_prob_prev(p_v1, n, omega, precision, c_ratio = 1, sampling_freq)
 \item{c_ratio}{coefficient of detection ratio, calculated as the ratio of the coefficients of variant 1 to variant 2. Default = 1 (no bias)}
 
 \item{sampling_freq}{the sampling frequency (must be either 'xsect' in current implementation)}
+
+\item{c_ratio_adjust}{if TRUE, precision is relative to the true variant prevalence, assuming the observed prevalence will be corrected for detection bias using the known \code{c_ratio}. Default = FALSE}
 }
 \value{
 scalar of expected sample size
@@ -51,6 +61,7 @@ Other variant tracking functions:
 \code{\link[=vartrack_samplesize_detect_cont]{vartrack_samplesize_detect_cont()}},
 \code{\link[=vartrack_samplesize_detect_xsect]{vartrack_samplesize_detect_xsect()}},
 \code{\link[=vartrack_samplesize_dominance]{vartrack_samplesize_dominance()}},
+\code{\link[=vartrack_samplesize_generic]{vartrack_samplesize_generic()}},
 \code{\link[=vartrack_samplesize_growth]{vartrack_samplesize_growth()}},
 \code{\link[=vartrack_samplesize_growth_power]{vartrack_samplesize_growth_power()}},
 \code{\link[=vartrack_samplesize_prev]{vartrack_samplesize_prev()}},

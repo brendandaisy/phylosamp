@@ -68,9 +68,10 @@ reference:
   - vartrack_tmin_prev
 
 - title: "Sample size for variant growth advantage estimation"
-  desc: "Functions to calculate the sample size or sampling time needed to estimate the growth advantage of a variant"
+  desc: "Functions to calculate the sample size or sampling time needed to estimate the growth advantage of a variant, or any function of it"
   contents:
   - matches("_growth")
+  - vartrack_samplesize_generic
 
 - title: "Sample size for variant dominance time estimation"
   desc: "Functions to calculate the sample size or sampling time needed to estimate when a variant will become dominant"

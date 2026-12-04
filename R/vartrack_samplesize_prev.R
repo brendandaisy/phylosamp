@@ -14,6 +14,7 @@
 ##' @param p0_v1 initial variant prevalence when sampling begins (periodic sampling only)
 ##' @param r_v1 logistic growth rate (periodic sampling only)
 ##' @param tau turnaround time, i.e., the number of time steps between sample collection and when results are available (periodic sampling only). Default = 0
+##' @param c_ratio_adjust if TRUE, precision is relative to the true variant prevalence, assuming the observed prevalence will be corrected for detection bias using the known `c_ratio` (cross-sectional sampling only; periodic sampling always targets the true prevalence). Default = FALSE
 ##' @return scalar of sample size (per timestep for periodic sampling)
 ##'
 ##' @author Shirlee Wohl, Elizabeth C. Lee, Bethany L. DiPrete, and Justin Lessler
@@ -34,7 +35,7 @@
 
 
 vartrack_samplesize_prev <- function(p_v1 = NA, prob, precision, omega, c_ratio = 1, sampling_freq,
-    t = NA, p0_v1 = NA, r_v1 = NA, tau = 0) {
+    t = NA, p0_v1 = NA, r_v1 = NA, tau = 0, c_ratio_adjust = FALSE) {
 
     if (sampling_freq == "xsect") {
         if(any(is.na(c(p_v1, prob, precision, omega, c_ratio)))){
@@ -43,7 +44,7 @@ vartrack_samplesize_prev <- function(p_v1 = NA, prob, precision, omega, c_ratio 
 
         message("Calculating sample size for variant prevalence estimation assuming single cross-sectional sample")
         out <- vartrack_samplesize_prev_xsect(p_v1 = p_v1, prob = prob, precision = precision,
-            omega = omega, c_ratio = c_ratio)
+            omega = omega, c_ratio = c_ratio, c_ratio_adjust = c_ratio_adjust)
 
     } else if (sampling_freq == "cont") {
         if(any(is.na(c(prob, precision, omega, p0_v1, r_v1, c_ratio, tau))) | sum(is.na(c(t, p_v1))) %in% c(0,2)) {

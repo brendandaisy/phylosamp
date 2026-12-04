@@ -10,6 +10,7 @@
 ##' @param precision desired precision in variant prevalence estimate
 ##' @param c_ratio coefficient of detection ratio, calculated as the ratio of the coefficients of variant 1 to variant 2. Default = 1 (no bias)
 ##' @param sampling_freq the sampling frequency (must be either 'xsect' in current implementation)
+##' @param c_ratio_adjust if TRUE, precision is relative to the true variant prevalence, assuming the observed prevalence will be corrected for detection bias using the known `c_ratio`. Default = FALSE
 ##' @return scalar of expected sample size
 ##'
 ##' @author Shirlee Wohl, Elizabeth C. Lee, Bethany L. DiPrete, and Justin Lessler
@@ -24,12 +25,13 @@
 ##' @export
 
 
-vartrack_prob_prev <- function(p_v1, n, omega, precision, c_ratio = 1, sampling_freq) {
+vartrack_prob_prev <- function(p_v1, n, omega, precision, c_ratio = 1, sampling_freq,
+    c_ratio_adjust = FALSE) {
 
     if (sampling_freq == "xsect") {
         message("Calculating confidence in variant estimate assuming single cross-sectional sample")
         out <- vartrack_prob_prev_xsect(p_v1 = p_v1, n = n, omega = omega, precision = precision,
-            c_ratio = c_ratio)
+            c_ratio = c_ratio, c_ratio_adjust = c_ratio_adjust)
 
     } else if (sampling_freq == "cont") {
         stop("Functionality for calculating confidence in variant estimate given periodic sampling is not yet implemented in the phylosamp package. You can calculate the confidence in variant estimating given a cross-sectional sample by specifying 'xsect' as the sampling frequency")
