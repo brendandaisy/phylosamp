@@ -52,13 +52,14 @@ Similar to the other variant tracking functions, users can pass the following se
 | `t` | Time step by which the quantity of interest should be estimated. Samples are collected at time steps $0, \dots, t$ | `NA` (give either `t` or `p_v1`) |
 | `p_v1` | Observation threshold: the true variant prevalence by which the quantity should be estimated. Sampling occurs up to the last complete time step before this prevalence is reached, regardless of `c_ratio` | `NA` (give either `t` or `p_v1`) |
 | `prob` | Desired confidence in the estimate | `0.95` |
-| `precision` | Desired precision, relative to the true value being estimated (e.g., `0.15` for an estimate within 15% of the true value). For the dominance time, precision is instead defined in terms of prevalence around 50% (see `?vartrack_samplesize_dominance`) | `0.15` |
-| `omega` | Probability of sequencing (or other characterization) success | `1` |
+| `precision` | Desired precision, relative to the true value being estimated (e.g., `0.15` for an estimate within 15% of the true value). For the dominance time, precision is instead defined in terms of prevalence around 50% (see `vartrack_samplesize_dominance()`) | `0.15` |
+| `omega` | Probability of sequencing success | `1` |
 | `c_ratio` | Coefficient of detection ratio between the variant of interest and other variants (see `vartrack_cod_ratio()`) | `1` (no bias) |
 | `tau` | Turnaround time: the number of time steps between sample collection and when results are available | `0` |
 
 The time step can be any unit (e.g., days or weeks), as long as `r_v1`, `t`, and `tau` all use the same one.
-The power calculators replace `prob` and `precision` with `power` (default `0.8`) and `alpha` (default `0.05`), and the `vartrack_tmin_*` functions take a per-timestep sample size `n` in place of `t` and `p_v1`.
+The power calculator for growth advantage replaces `prob` and `precision` with `power` (default `0.8`) and `alpha` (default `0.05`).
+There are also corresponding inverse functions `vartrack_tmin_*` that solve for the time that would be needed for estimation given a per-time step sample size `n` in place of `t` or `p_v1`.
 
 ##### Growth advantage
 
@@ -146,7 +147,7 @@ vartrack_samplesize_prev_xsect(true_prev, prob=0.95, precision=0.15, omega=0.8, 
 ##### Sample sizes for the dominance time and other metrics
 
 Sample sizes for predicting the time until a variant will reach 50\% prevalence can be made analogously to growth advantage and prevalence.
-However, note that we define relative accuracy for this metric differently (see the function's documentation for details).
+However, note that we define relative precision for dominance time instead in terms of prevalence around 50% (see the function's documentation and our manuscript for details).
 Continuing with our example settings, we call
 ```{r}
 vartrack_samplesize_dominance(0.84, 1/10000, 8, omega=0.8, c_ratio=c1_c2)

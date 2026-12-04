@@ -34,7 +34,7 @@ the [associated vignettes](https://hopkinsidd.github.io/phylosamp/index.html).
 Vignettes are organized as follows:
 
 - Transmission Linkage Vignettes (L1-L4): linkage scenario vignettes and examples
-- Variant Tracking Vignettes (V1-V6): variant tracking scenario vignettes and
+- Variant Tracking Vignettes (V1-V7): variant tracking scenario vignettes and
   examples. Vignette V7 provides examples on the latest functionality for estimating growth advantage 
   and other characteristics beyond variant emergence
 - Differential Transmission Vignettes: *relative R scenario vignettes coming soon!*
