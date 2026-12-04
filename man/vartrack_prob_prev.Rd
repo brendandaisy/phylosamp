@@ -5,19 +5,23 @@
 \title{Calculate confidence in a variant estimate given a sample size}
 \usage{
 vartrack_prob_prev(
-  p_v1,
+  p_v1 = NA,
   n,
   omega,
   precision,
   c_ratio = 1,
   sampling_freq,
+  t = NA,
+  p0_v1 = NA,
+  r_v1 = NA,
+  tau = 0,
   c_ratio_adjust = FALSE
 )
 }
 \arguments{
-\item{p_v1}{variant prevalence (proportion)}
+\item{p_v1}{variant prevalence (proportion). For periodic sampling, the true variant prevalence (regardless of \code{c_ratio}) at which variant prevalence should be estimated. Default = NA (for periodic sampling, either \code{'t'} or \code{'p_v1'} should be provided, not both)}
 
-\item{n}{sample size}
+\item{n}{sample size (per timestep for periodic sampling)}
 
 \item{omega}{probability of sequencing (or other characterization) success}
 
@@ -25,25 +29,38 @@ vartrack_prob_prev(
 
 \item{c_ratio}{coefficient of detection ratio, calculated as the ratio of the coefficients of variant 1 to variant 2. Default = 1 (no bias)}
 
-\item{sampling_freq}{the sampling frequency (must be either 'xsect' in current implementation)}
+\item{sampling_freq}{the sampling frequency (must be either 'xsect' or 'cont')}
 
-\item{c_ratio_adjust}{if TRUE, precision is relative to the true variant prevalence, assuming the observed prevalence will be corrected for detection bias using the known \code{c_ratio}. Default = FALSE}
+\item{t}{time step number (e.g., days) at which prevalence should be estimated (periodic sampling only). Default = NA}
+
+\item{p0_v1}{initial variant prevalence when sampling begins (periodic sampling only)}
+
+\item{r_v1}{logistic growth rate (periodic sampling only)}
+
+\item{tau}{turnaround time, i.e., the number of time steps between sample collection and when results are available (periodic sampling only). Default = 0}
+
+\item{c_ratio_adjust}{if TRUE, precision is relative to the true variant prevalence, assuming the observed prevalence will be corrected for detection bias using the known \code{c_ratio} (cross-sectional sampling only; periodic sampling always targets the true prevalence). Default = FALSE}
 }
 \value{
-scalar of expected sample size
+scalar giving the probability (confidence) that the prevalence estimate is within the desired precision
 }
 \description{
 This function calculates the probability of accurately estimating variant prevalence
-given a sample size and desired precision in the variant prevalence estimate.
-Currently, only cross-sectional sampling is supported.
+given a sample size, desired precision in the variant prevalence estimate, and sampling strategy.
 }
 \examples{
+# Cross-sectional sampling
 vartrack_prob_prev(p_v1 = 0.1, n = 200, omega = 0.8, precision = 0.1, 
 c_ratio = 1, sampling_freq = 'xsect')
+
+# Periodic sampling
+vartrack_prob_prev(p_v1 = 0.03, n = 5000, omega = 0.8, precision = 0.15,
+p0_v1 = 1/10000, r_v1 = 0.84, c_ratio = 1, sampling_freq = 'cont')
 
 }
 \seealso{
 Other variant prevalence estimation functions:
+\code{\link[=vartrack_prob_prev_cont]{vartrack_prob_prev_cont()}},
 \code{\link[=vartrack_prob_prev_xsect]{vartrack_prob_prev_xsect()}},
 \code{\link[=vartrack_samplesize_prev]{vartrack_samplesize_prev()}},
 \code{\link[=vartrack_samplesize_prev_cont]{vartrack_samplesize_prev_cont()}},
@@ -56,6 +73,7 @@ Other variant tracking functions:
 \code{\link[=vartrack_prob_detect]{vartrack_prob_detect()}},
 \code{\link[=vartrack_prob_detect_cont]{vartrack_prob_detect_cont()}},
 \code{\link[=vartrack_prob_detect_xsect]{vartrack_prob_detect_xsect()}},
+\code{\link[=vartrack_prob_prev_cont]{vartrack_prob_prev_cont()}},
 \code{\link[=vartrack_prob_prev_xsect]{vartrack_prob_prev_xsect()}},
 \code{\link[=vartrack_samplesize_detect]{vartrack_samplesize_detect()}},
 \code{\link[=vartrack_samplesize_detect_cont]{vartrack_samplesize_detect_cont()}},

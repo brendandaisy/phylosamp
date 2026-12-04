@@ -1,3 +1,14 @@
+<!--
+TODO once the growth/dynamics preprint DOI is available, add it in:
+  - README.md: "Determining variant growth advantage and other characteristics" section (replace "TODO: CITATION")
+  - vignettes/V7_SampleSizeGrowthDynPeriodic.Rmd: intro paragraph (replace "TODO:CITATION")
+  - inst/CITATION: add a bibentry() for the preprint
+  - DESCRIPTION: "Description:" field, e.g. "... and in Case et al. (YYYY) <doi:10.xxxx/xxxxx>."
+  - NEWS.md: mention the reference in the 1.1.0 entry (optional)
+  - optionally, @references in the roxygen docs of the new vartrack_* functions (then re-run roxygen)
+Also remove this comment and the work-in-progress note below at release.
+-->
+
 > **Work in progress:** this fork is adding periodic-sampling calculators for variant
 > growth advantage, prevalence, and dominance time. These additions are not yet
 > released on CRAN.
@@ -24,7 +35,8 @@ Vignettes are organized as follows:
 
 - Transmission Linkage Vignettes (L1-L4): linkage scenario vignettes and examples
 - Variant Tracking Vignettes (V1-V6): variant tracking scenario vignettes and
-  examples
+  examples. Vignette V7 provides examples on the latest functionality for estimating growth advantage 
+  and other characteristics beyond variant emergence
 - Differential Transmission Vignettes: *relative R scenario vignettes coming soon!*
 
 ## Determining linkage between pathogen infections {#determining-linkage-between-pathogen-infections}
@@ -89,6 +101,16 @@ A detailed description of the VOC estimation methods can be found in:
 [Sample Size Calculations for Variant Surveillance in the Presence of Biological and
 Systematic Biases (Wohl, Lee, DiPrete, and Lessler
 2022)](https://doi.org/10.1101/2021.12.30.21268453)
+
+### Determining variant growth advantage and other characteristics
+
+The package provides an extension of the methodology for estimating variant frequency
+to estimate a variant's growth advantage, the time it will become dominant, and an update
+to estimating prevalence under periodic surveillance. 
+
+A detailed description of these methods can be found in:
+
+TODO: CITATION
 
 ## Estimating differential transmission between groups {#estimating-differential-transmission-between-groups}
 

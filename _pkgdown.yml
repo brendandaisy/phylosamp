@@ -134,3 +134,5 @@ navbar:
         href: articles/V5_ProbDetectPeriodic.html
       - text: Variant Surveillance Example
         href: articles/V6_IllustrativeExample.html
+      - text: Growth advantage, prevalence, and dominance time (periodic sampling)
+        href: articles/V7_SampleSizeGrowthDynPeriodic.html

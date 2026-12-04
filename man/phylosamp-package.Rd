@@ -6,7 +6,7 @@
 \alias{phylosamp-package}
 \title{phylosamp: Sample Size Calculations for Molecular and Phylogenetic Studies}
 \description{
-Implements novel tools for estimating sample sizes needed for phylogenetic studies, including studies focused on estimating the probability of true pathogen transmission between two cases given phylogenetic linkage and studies focused on tracking pathogen variants at a population level. Methods described in Wohl, Giles, and Lessler (2021) and in Wohl, Lee, DiPrete, and Lessler (2023).
+Implements novel tools for estimating sample sizes needed for phylogenetic studies, including studies focused on estimating the probability of true pathogen transmission between two cases given phylogenetic linkage and studies focused on tracking pathogen variants at a population level, including estimating a variant's growth advantage, prevalence, and time to dominance under periodic sampling. Methods described in Wohl, Giles, and Lessler (2021) and in Wohl, Lee, DiPrete, and Lessler (2023).
 }
 \seealso{
 Useful links:

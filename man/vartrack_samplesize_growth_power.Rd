@@ -68,6 +68,7 @@ Other variant tracking functions:
 \code{\link[=vartrack_prob_detect_cont]{vartrack_prob_detect_cont()}},
 \code{\link[=vartrack_prob_detect_xsect]{vartrack_prob_detect_xsect()}},
 \code{\link[=vartrack_prob_prev]{vartrack_prob_prev()}},
+\code{\link[=vartrack_prob_prev_cont]{vartrack_prob_prev_cont()}},
 \code{\link[=vartrack_prob_prev_xsect]{vartrack_prob_prev_xsect()}},
 \code{\link[=vartrack_samplesize_detect]{vartrack_samplesize_detect()}},
 \code{\link[=vartrack_samplesize_detect_cont]{vartrack_samplesize_detect_cont()}},
